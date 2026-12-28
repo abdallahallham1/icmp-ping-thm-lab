@@ -40,7 +40,7 @@ The Wireshark capture is not a capture of the TryHackMe session.
 
 The recorded TryHackMe summary reports four packets transmitted, four received, and 0% packet loss. However, the copied output contains inconsistent sequence numbers and per-packet RTT values that do not match the summary statistics. These inconsistencies are explicitly documented in the detailed report; exact timing values are not presented as independently verified.
 
-The current public evidence uses redacted copies of screenshots. The TryHackMe completion flag, local host IP address, and network-adapter identifier are not included in the current public files.
+The screenshots currently in the public repository are the original copies and still require the planned redaction. In particular, the TryHackMe completion flag and local network identifiers may remain visible in the existing image files until they are replaced. Do not treat the image-redaction task as completed.
 
 ## Project Documentation
 
