@@ -2,27 +2,27 @@
 
 ## 1. Objective
 
-Use the Linux `ping` command in the TryHackMe learning environment to test ICMP reachability to the exercise target, then interpret the result and connect it to packet analysis in Wireshark.
+Practice ICMP reachability testing and understand how Echo Request / Echo Reply packets appear in Wireshark. The evidence includes two separate exercises: a TryHackMe Ping task to `8.8.8.8` and a local Wireshark capture involving `1.1.1.1`.
 
 ## 2. Environment and scope
 
-- Platform: TryHackMe
-- Room: What is Networking?
-- Section: Ping (ICMP)
-- Target: `8.8.8.8`
-- Scope: the task's provided, authorized lab environment
+- Platform: TryHackMe — What is Networking? — Ping (ICMP) task.
+- TryHackMe target: `8.8.8.8`.
+- TryHackMe command: `ping -c 4 8.8.8.8`.
+- Separate Wireshark exercise: local host to `1.1.1.1`.
+- Scope: authorized training environment and the author's own network.
 
 ## 3. Procedure
 
-The following command was entered in the lab terminal:
+The TryHackMe terminal command was:
 
 ```bash
 ping -c 4 8.8.8.8
 ```
 
-The `-c 4` option limits the Linux ping process to four Echo Requests.
+The `-c 4` option asks Linux `ping` to stop after four Echo Requests. A separate local ICMP test was inspected in Wireshark using the `icmp` display filter.
 
-## 4. Observed results
+## 4. Observed TryHackMe results
 
 The supplied terminal summary stated:
 
@@ -31,34 +31,39 @@ The supplied terminal summary stated:
 rtt min/avg/max/mdev = 8.132/9.428/10.957/1.057 ms
 ```
 
-The reply lines showed `ttl=56`. The task also returned a completion flag, which is saved in the local, Git-ignored file `private/flag.txt`.
+The visible reply lines show `ttl=56`. The public evidence image redacts the completion flag. The flag is not included in the current public files.
 
-## 5. Analysis
+## 5. Data-quality caveat
 
-The summary indicates that four requests were transmitted and four replies were received, with 0% packet loss for this short test. The reported average RTT was 9.428 ms. This supports the conclusion that the destination responded to ICMP Echo Requests during the test window.
+The transcribed terminal evidence contains two inconsistencies:
 
-This result does not establish that a web server or any other application service is reachable. ICMP and application protocols are different; a host may reply to Ping while a particular TCP service is unavailable, or it may block ICMP while its services remain available.
+- Each of the four visible reply lines reports `icmp_seq=1`, rather than a normally increasing sequence number.
+- The visible per-reply times (`9.92`, `8.97`, `7.38`, and `7.48` ms) do not agree with the summary statistics (`8.132 / 9.428 / 10.957 / 1.057 ms`).
 
-In ICMPv4, Echo Request uses Type 8 / Code 0 and Echo Reply uses Type 0 / Code 0. The IPv4 Protocol field value for ICMP is 1. ICMP has no TCP/UDP port number.
+Accordingly, the packet count and 0% loss are recorded as shown, but exact timing and sequence behavior should be verified with a fresh capture before being treated as validated measurements. No values have been silently corrected.
 
-## 6. Data-quality caveat
+## 6. Separate Wireshark observation
 
-The copied output should be checked before treating every displayed field as verified evidence:
+The Wireshark evidence shows ICMP Echo Request and Echo Reply packets in a separate local test involving `1.1.1.1`. It is not the packet capture for the TryHackMe ping to `8.8.8.8`. The private local host IP and unique adapter identifier have been redacted in the public screenshots.
 
-- Each of the four visible replies reports `icmp_seq=1` instead of a normally increasing sequence number.
-- The visible per-reply times are 9.92, 8.97, 7.38, and 7.48 ms, which do not match the reported summary statistics of 8.132 / 9.428 / 10.957 / 1.057 ms.
+Useful filters:
 
-A fresh run or screenshot of the original terminal should be used to resolve this discrepancy. No values have been silently altered in this report.
+```text
+icmp
+icmp.type == 8
+icmp.type == 0
+```
 
-## 7. Wireshark follow-up
+For ICMPv4, Echo Request is Type 8 / Code 0, Echo Reply is Type 0 / Code 0, and the IPv4 Protocol field value is 1. ICMP does not use TCP or UDP ports.
 
-For the earlier capture, use the display filter `icmp`. Then compare:
+## 7. Analysis
 
-- Echo Request: `icmp.type == 8`
-- Echo Reply: `icmp.type == 0`
+The TryHackMe summary indicates that four requests were transmitted and four replies were received, with 0% packet loss during that short test. This supports ICMP reachability to `8.8.8.8` at the time of the exercise, subject to the output consistency caveat above. The separate Wireshark screenshots show ICMP request/reply traffic involving `1.1.1.1` and illustrate the IPv4 protocol field and packet framing. Neither result proves that every application service on the destination is available.
 
-Inspect IPv4 addresses, local-link Ethernet MAC addresses, ICMP Type/Code, sequence information, timestamps, and TTL. Add the relevant screenshots to the `evidence/` directory after redacting personal or sensitive information.
+## 8. Learning-path context
 
-## 8. Conclusion
+This exercise belongs to the author's networking-fundamentals stage and was completed before progressing into practical Red Team training. It is retained in the portfolio to demonstrate the foundational networking work that preceded exploitation-focused labs.
 
-The TryHackMe Ping task was completed and a flag was obtained. The command-line summary reports successful replies and 0% packet loss in the test. The next portfolio step is to attach the actual TryHackMe and Wireshark screenshots, verify the copied output discrepancy, and publish only the sanitized documentation.
+## 9. Conclusion
+
+The TryHackMe Ping task was completed, and a separate local Wireshark exercise provided packet-level visibility into ICMP traffic. The current public evidence is intended to omit the challenge flag, private host address, and network-adapter identifier. The RTT/sequence discrepancy remains documented and should be resolved with a fresh capture before using the exact measurements as verified results.
