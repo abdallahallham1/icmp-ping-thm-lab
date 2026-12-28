@@ -23,7 +23,7 @@ A practical networking exercise focused on ICMP Echo Request / Echo Reply, the L
 | Command | `ping -c 4 8.8.8.8` |
 | Status | Completed |
 
-The `-c 4` option limits the Linux `ping` utility to four Echo Requests. The supplied terminal summary reports 4 packets transmitted, 4 received, and 0% packet loss during this short test. The public screenshot redacts the room completion flag; the flag is not included in the current public files.
+The `-c 4` option limits the Linux `ping` utility to four Echo Requests. The supplied terminal summary reports 4 packets transmitted, 4 received, and 0% packet loss during this short test. The original screenshot may display the room completion flag. A redacted replacement is planned but has not yet been uploaded.
 
 ### Output consistency note
 
