@@ -1,11 +1,10 @@
-# Evidence files
+# ICMP Lab Evidence
 
-Add the screenshots captured by you; none were supplied with the chat, so this folder contains no fabricated evidence.
+This folder contains the screenshots referenced by the project README:
 
-Recommended filenames:
+- `tryHackme_lab.png` — TryHackMe task completion and ping output.
+- `wireshark.png` — Wireshark ICMP packet capture.
+- `wireshark_1.png` — additional packet-list and protocol details.
+- `wireshark_2.png` — additional packet-detail view.
 
-- `thm-ping-result.png` — the TryHackMe terminal and completed task.
-- `wireshark-icmp.png` — packet list with the `icmp` display filter.
-- `wireshark-packet-details.png` — expanded IPv4 and ICMP details for a request or reply.
-
-Before committing, crop or blur usernames, email addresses, public IPs that identify your connection, browser tabs, session tokens, and other personal data. Do not upload an unfiltered PCAP unless you have checked it for sensitive traffic; packet captures can contain private information.
+Review screenshots before reuse to ensure they do not expose unrelated personal information. The completion flag is intentionally kept outside the public repository.
