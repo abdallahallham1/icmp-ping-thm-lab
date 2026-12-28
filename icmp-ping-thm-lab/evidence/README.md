@@ -1,6 +1,6 @@
 # ICMP Lab Evidence
 
-This directory contains redacted public screenshots referenced by the project README and technical report.
+This directory currently contains the original screenshots referenced by the project README and technical report. Public redacted replacements are planned but have not yet been uploaded.
 
 | File | Evidence |
 |---|---|
