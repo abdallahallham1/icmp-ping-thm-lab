@@ -1,52 +1,25 @@
-# Upload this lab to GitHub
+# GitHub Publishing Notes — ICMP Ping Lab
 
-This folder is prepared for a new repository. The completion flag is stored in `private/flag.txt`, and `private/` is ignored by Git. For extra safety, stage only the files listed below rather than using `git add .`.
+## Public repository contents
 
-## 1. Create an empty GitHub repository
+- Root `README.md` — project overview and learning history.
+- `icmp-ping-thm-lab/README.md` — detailed technical documentation.
+- `icmp-ping-thm-lab/REPORT.md` — technical report.
+- `icmp-ping-thm-lab/evidence/` — four redacted screenshots.
+- `icmp-ping-thm-lab/logs/ping-output.txt` — transcribed terminal output with a documented consistency caveat.
 
-On GitHub, create a new repository, for example `icmp-ping-thm-lab`. Do not initialize it with a README, license, or `.gitignore`, because those files are already in this folder.
+## Publishing safety
 
-## 2. Open a terminal in this folder
+- The current public screenshots redact the TryHackMe completion flag, local host IP, and network-adapter identifier.
+- The actual flag value is not included in the current files.
+- The `private/` directory is excluded by `.gitignore`.
+- Raw packet captures (`.pcap` and `.pcapng`) are excluded because they can contain unrelated network traffic or identifiers.
+- Do not upload payloads, credentials, private keys, or unredacted evidence.
 
-Run:
+## Repository history
 
-```bash
-git init
-git branch -M main
-```
+The earlier project version is retained in Git history to preserve the original learning timeline. The current working tree is intended to contain sanitized public evidence. Older commits may still contain earlier versions of files; GitHub commit history is public in a public repository.
 
-## 3. Stage only the public project files
+## Technical accuracy
 
-```bash
-git add README.md REPORT.md GITHUB_UPLOAD.md .gitignore evidence/README.md logs/ping-output.txt
-git status --short
-```
-
-Check that `private/flag.txt` is **not** listed as a staged file.
-
-## 4. Commit the project
-
-```bash
-git commit -m "Add ICMP ping lab documentation"
-```
-
-## 5. Connect your repository and push
-
-Replace the placeholder with the URL of the empty repository you created:
-
-```bash
-git remote add origin https://github.com/YOUR-USERNAME/icmp-ping-thm-lab.git
-git push -u origin main
-```
-
-## 6. Add your screenshots
-
-Copy your own sanitized screenshots into `evidence/`, using the filenames in `evidence/README.md`. Then stage and push them:
-
-```bash
-git add evidence/*.png
-git commit -m "Add ICMP lab evidence screenshots"
-git push
-```
-
-Only add screenshots you actually captured. Do not commit raw packet captures unless you have reviewed them for private traffic and identifiers.
+The TryHackMe Ping exercise to `8.8.8.8` and the separate local Wireshark capture involving `1.1.1.1` must not be described as a single capture. The original RTT/sequence inconsistency remains documented and should be verified with a fresh test before exact timing values are used as confirmed measurements.
