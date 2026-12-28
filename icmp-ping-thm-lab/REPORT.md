@@ -31,7 +31,7 @@ The supplied terminal summary stated:
 rtt min/avg/max/mdev = 8.132/9.428/10.957/1.057 ms
 ```
 
-The visible reply lines show `ttl=56`. The public evidence image redacts the completion flag. The flag is not included in the current public files.
+The visible reply lines show `ttl=56`. The original evidence image may display the completion flag. A redacted replacement is planned but has not yet been uploaded.
 
 ## 5. Data-quality caveat
 
@@ -66,4 +66,4 @@ This exercise belongs to the author's networking-fundamentals stage and was comp
 
 ## 9. Conclusion
 
-The TryHackMe Ping task was completed, and a separate local Wireshark exercise provided packet-level visibility into ICMP traffic. The current public evidence is intended to omit the challenge flag, private host address, and network-adapter identifier. The RTT/sequence discrepancy remains documented and should be resolved with a fresh capture before using the exact measurements as verified results.
+The TryHackMe Ping task was completed, and a separate local Wireshark exercise provided packet-level visibility into ICMP traffic. The current original screenshots may expose the challenge flag, private host address, or network-adapter identifier. Redacted replacements are planned but have not yet been uploaded. The RTT/sequence discrepancy remains documented and should be resolved with a fresh capture before using the exact measurements as verified results.
